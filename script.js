@@ -18,15 +18,15 @@ async function fetchAdvice() {
     };
 
     return dataAdvice;
-
   } catch (error) {
     console.error("Error fetching advice:", error);
   }
 }
 
 adviceButton.addEventListener("click", async () => {
+  document.querySelector(".bx").className = "bx  bx-loader-lines-alt animar-icon";
+
   const dataAdvice = await fetchAdvice();
-  adviceIdElement.textContent = `Advice #${dataAdvice.id}`; 
 
   const URL = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
     dataAdvice.advice,
@@ -36,6 +36,8 @@ adviceButton.addEventListener("click", async () => {
     const response = await fetch(URL);
     const data = await response.json();
     adviceTextElement.textContent = await data.responseData.translatedText;
+    adviceIdElement.textContent = `Advice #${dataAdvice.id}`;
+    document.querySelector(".bx").className = "bx  bx-fast-forward-circle";
   } catch (error) {
     console.error(error.mensage);
   }

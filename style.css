@@ -94,3 +94,16 @@ body{
 .attribution a {
   color: hsl(228, 45%, 44%);
 }
+
+.animar-icon {
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
